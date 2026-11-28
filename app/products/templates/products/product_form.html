@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "includes/_product_form_macros.html" import render_field %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>{{ title }}</h2>
+
+    {% if product and product.image %}
+        <div class="mb-3">
+            <p>Поточне зображення:</p>
+            <img
+                src="{{ url_for('products.static', filename=product.image) }}"
+                alt="{{ product.name }}"
+                class="img-thumbnail"
+                style="max-width: 240px;"
+            >
+        </div>
+    {% endif %}
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+        {{ form.hidden_tag() }}
+
+        {{ render_field(form.name) }}
+
+        <div class="mb-3">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-control", rows=5, cols=40) }}
+
+            {% if form.content.errors %}
+                <ul class="text-danger">
+                    {% for error in form.content.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        {{ render_field(form.price) }}
+        {{ render_field(form.category) }}
+        {{ render_field(form.quantity) }}
+        {{ render_field(form.image) }}
+        {{ render_field(form.submit) }}
+    </form>
+
+    <a
+        href="{{ url_for('products.product_list') }}"
+        class="btn btn-secondary mt-3"
+    >
+        Назад до товарів
+    </a>
+</div>
+{% endblock %}

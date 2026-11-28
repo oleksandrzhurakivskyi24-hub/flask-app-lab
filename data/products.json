@@ -1,0 +1,14 @@
+{
+    "products": {
+        "1": {
+            "name": "PC \"Сталкер\"",
+            "content": "Ігровий PC 2026 року, 32 гігабайти оперативки, RTX 5090",
+            "price": "80000.00",
+            "category": "electronics",
+            "quantity": 30,
+            "image": "uploads/07bc06dd0e494ee9a4bf3f0ee6c222dc.jpeg",
+            "created_at": "2026-10-30T00:00:17.567047+00:00",
+            "id": 1
+        }
+    }
+}

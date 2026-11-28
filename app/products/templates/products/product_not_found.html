@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <h2>Товар не знайдено</h2>
+    <p>Товар із таким ідентифікатором не існує або був видалений.</p>
+
+    <a href="{{ url_for('products.product_list') }}" class="btn btn-primary">
+        Повернутися до каталогу
+    </a>
+</div>
+{% endblock %}
