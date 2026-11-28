@@ -18,7 +18,7 @@ def resume():
 
 @app.route("/contacts")
 def contacts():
-    return render_template("contacts.html", title="Контакти")
+    return redirect(url_for("contact"))
 
 LOG_DIR = Path(app.root_path).parent / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -67,7 +67,7 @@ def contact():
         )
 
     return render_template(
-        "contact.html",
+        "contacts.html",
         form=form,
         title="Контакти",
     )

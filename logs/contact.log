@@ -562,3 +562,74 @@ jinja2.exceptions.TemplateNotFound: includes/_form_macros.html
 2026-11-28 20:31:47,560 INFO 127.0.0.1 - - [28/Nov/2026 20:31:47] "GET /static/css/styles.css HTTP/1.1" 304 -
 2026-11-28 20:32:08,082 INFO 127.0.0.1 - - [28/Nov/2026 20:32:08] "GET /products/add HTTP/1.1" 200 -
 2026-11-28 20:32:08,089 INFO 127.0.0.1 - - [28/Nov/2026 20:32:08] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:53:57,752 INFO 127.0.0.1 - - [28/Nov/2026 20:53:57] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:53:57,763 INFO 127.0.0.1 - - [28/Nov/2026 20:53:57] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:55:22,435 INFO 127.0.0.1 - - [28/Nov/2026 20:55:22] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:55:22,443 INFO 127.0.0.1 - - [28/Nov/2026 20:55:22] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:55:47,516 INFO Contact form submitted: name='Олександр Жураківський' email='oleksandr.zhurakivskyi.24@pnu.edu.ua' subject='cooperation' message='авплавпарюпоюрпл'
+2026-11-28 20:55:47,518 INFO 127.0.0.1 - - [28/Nov/2026 20:55:47] "POST /contact HTTP/1.1" 302 -
+2026-11-28 20:55:47,527 INFO 127.0.0.1 - - [28/Nov/2026 20:55:47] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:55:47,540 INFO 127.0.0.1 - - [28/Nov/2026 20:55:47] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:01,495 INFO 127.0.0.1 - - [28/Nov/2026 20:56:01] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:56:01,503 INFO 127.0.0.1 - - [28/Nov/2026 20:56:01] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:06,643 INFO 127.0.0.1 - - [28/Nov/2026 20:56:06] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:56:06,650 INFO 127.0.0.1 - - [28/Nov/2026 20:56:06] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:10,583 INFO 127.0.0.1 - - [28/Nov/2026 20:56:10] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:56:10,591 INFO 127.0.0.1 - - [28/Nov/2026 20:56:10] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:35,824 INFO 127.0.0.1 - - [28/Nov/2026 20:56:35] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:56:35,832 INFO 127.0.0.1 - - [28/Nov/2026 20:56:35] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:36,890 INFO 127.0.0.1 - - [28/Nov/2026 20:56:36] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:56:36,898 INFO 127.0.0.1 - - [28/Nov/2026 20:56:36] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:37,722 INFO 127.0.0.1 - - [28/Nov/2026 20:56:37] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:56:37,729 INFO 127.0.0.1 - - [28/Nov/2026 20:56:37] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:38,378 INFO 127.0.0.1 - - [28/Nov/2026 20:56:38] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:56:38,384 INFO 127.0.0.1 - - [28/Nov/2026 20:56:38] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:38,794 INFO 127.0.0.1 - - [28/Nov/2026 20:56:38] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:56:38,800 INFO 127.0.0.1 - - [28/Nov/2026 20:56:38] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:39,248 INFO 127.0.0.1 - - [28/Nov/2026 20:56:39] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:56:39,255 INFO 127.0.0.1 - - [28/Nov/2026 20:56:39] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:43,972 INFO 127.0.0.1 - - [28/Nov/2026 20:56:43] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:56:43,979 INFO 127.0.0.1 - - [28/Nov/2026 20:56:43] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:48,098 INFO 127.0.0.1 - - [28/Nov/2026 20:56:48] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:56:48,107 INFO 127.0.0.1 - - [28/Nov/2026 20:56:48] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:56:50,164 INFO 127.0.0.1 - - [28/Nov/2026 20:56:50] "GET /contact HTTP/1.1" 200 -
+2026-11-28 20:56:50,170 INFO 127.0.0.1 - - [28/Nov/2026 20:56:50] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 20:59:32,160 INFO 127.0.0.1 - - [28/Nov/2026 20:59:32] "GET /contacts HTTP/1.1" 200 -
+2026-11-28 20:59:32,166 INFO 127.0.0.1 - - [28/Nov/2026 20:59:32] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:04:10,232 INFO WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-28 21:04:10,232 INFO Press CTRL+C to quit
+2026-11-28 21:04:12,675 INFO WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-28 21:04:12,675 INFO Press CTRL+C to quit
+2026-11-28 21:04:13,319 INFO 127.0.0.1 - - [28/Nov/2026 21:04:13] "GET / HTTP/1.1" 200 -
+2026-11-28 21:04:13,445 INFO 127.0.0.1 - - [28/Nov/2026 21:04:13] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:04:15,269 INFO 127.0.0.1 - - [28/Nov/2026 21:04:15] "GET /contact HTTP/1.1" 200 -
+2026-11-28 21:04:15,276 INFO 127.0.0.1 - - [28/Nov/2026 21:04:15] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:07:07,015 INFO WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-28 21:07:07,015 INFO Press CTRL+C to quit
+2026-11-28 21:07:08,650 INFO 127.0.0.1 - - [28/Nov/2026 21:07:08] "GET / HTTP/1.1" 200 -
+2026-11-28 21:07:08,800 INFO 127.0.0.1 - - [28/Nov/2026 21:07:08] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:07:12,073 INFO 127.0.0.1 - - [28/Nov/2026 21:07:12] "GET /contact HTTP/1.1" 200 -
+2026-11-28 21:07:12,079 INFO 127.0.0.1 - - [28/Nov/2026 21:07:12] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:09:50,332 INFO WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+2026-11-28 21:09:50,332 INFO Press CTRL+C to quit
+2026-11-28 21:09:51,112 INFO 127.0.0.1 - - [28/Nov/2026 21:09:51] "GET / HTTP/1.1" 200 -
+2026-11-28 21:09:51,235 INFO 127.0.0.1 - - [28/Nov/2026 21:09:51] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:09:52,406 INFO 127.0.0.1 - - [28/Nov/2026 21:09:52] "GET /contact HTTP/1.1" 200 -
+2026-11-28 21:09:52,415 INFO 127.0.0.1 - - [28/Nov/2026 21:09:52] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:12:19,498 INFO Contact form submitted: name='Олександр Жураківський' email='oleksandr.zhurakivskyi.24@pnu.edu.ua'
+subject='cooperation' message='лвслоравенлрпмродпчнеьамьоьп'
+2026-11-28 21:12:19,499 INFO 127.0.0.1 - - [28/Nov/2026 21:12:19] "POST /contact HTTP/1.1" 302 -
+2026-11-28 21:12:19,510 INFO 127.0.0.1 - - [28/Nov/2026 21:12:19] "GET /contact HTTP/1.1" 200 -
+2026-11-28 21:12:19,520 INFO 127.0.0.1 - - [28/Nov/2026 21:12:19] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:12:27,468 INFO 127.0.0.1 - - [28/Nov/2026 21:12:27] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:12:27,521 INFO 127.0.0.1 - - [28/Nov/2026 21:12:27] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+2026-11-28 21:15:04,228 INFO 127.0.0.1 - - [28/Nov/2026 21:15:04] "GET /products/ HTTP/1.1" 200 -
+2026-11-28 21:15:04,236 INFO 127.0.0.1 - - [28/Nov/2026 21:15:04] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:15:04,237 INFO 127.0.0.1 - - [28/Nov/2026 21:15:04] "GET /products/products/static/uploads/07bc06dd0e494ee9a4bf3f0ee6c222dc.jpeg HTTP/1.1" 304 -
+2026-11-28 21:15:35,979 INFO 127.0.0.1 - - [28/Nov/2026 21:15:35] "GET /products/1 HTTP/1.1" 200 -
+2026-11-28 21:15:35,987 INFO 127.0.0.1 - - [28/Nov/2026 21:15:35] "GET /static/css/styles.css HTTP/1.1" 304 -
+2026-11-28 21:15:35,989 INFO 127.0.0.1 - - [28/Nov/2026 21:15:35] "GET /products/products/static/uploads/07bc06dd0e494ee9a4bf3f0ee6c222dc.jpeg HTTP/1.1" 304 -

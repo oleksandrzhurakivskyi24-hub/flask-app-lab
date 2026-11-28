@@ -1,6 +1,8 @@
 {% macro render_field(field, class_name="form-control") %}
     <div class="mb-3">
-        {{ field.label(class="form-label") }}
+        {% if field.type != "SubmitField" %}
+            {{ field.label(class="form-label") }}
+        {% endif %}
 
         {% if field.type == "SelectField" %}
             {{ field(class="form-select") }}
