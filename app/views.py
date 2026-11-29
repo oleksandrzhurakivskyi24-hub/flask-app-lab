@@ -1,39 +1,43 @@
 import logging
 from pathlib import Path
 
-from flask import render_template, request, redirect, url_for, flash
-from app import app
+from flask import (
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
+from app import main_bp
 from app.forms import ContactForm
 
 
-@app.route("/")
+@main_bp.route("/")
 def home():
     return render_template("homepage.html", title="Головна")
 
 
-@app.route("/resume")
+@main_bp.route("/resume")
 def resume():
     return render_template("resume.html", title="Резюме")
 
 
-@app.route("/contacts")
+@main_bp.route("/contacts")
 def contacts():
-    return redirect(url_for("contact"))
+    return redirect(url_for("main.contact"))
 
-LOG_DIR = Path(app.root_path).parent / "logs"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
-
-logging.basicConfig(
-    filename=str(LOG_DIR / "contact.log"),
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(message)s",
-    encoding="utf-8",
-)
-
-contact_logger = logging.getLogger("contact_form")
-
-@app.route("/contact", methods=["GET", "POST"])
+@main_bp.route("/contact", methods=["GET", "POST"])
 def contact():
+    log_dir = Path(current_app.root_path).parent / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    contact_logger = logging.getLogger("contact_form")
+    if not contact_logger.handlers:
+        handler = logging.FileHandler(log_dir / "contact.log", encoding="utf-8")
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+        contact_logger.addHandler(handler)
+        contact_logger.setLevel(logging.INFO)
+
     form = ContactForm()
 
     if form.validate_on_submit():
@@ -52,13 +56,13 @@ def contact():
             )
 
         except OSError:
-            app.logger.exception("Не вдалося записати контактне повідомлення")
+            current_app.logger.exception("Не вдалося записати контактне повідомлення")
             flash(
                 "Не вдалося зберегти повідомлення. Спробуйте ще раз.",
                 "error",
             )
 
-        return redirect(url_for("contact"))
+        return redirect(url_for("main.contact"))
 
     if request.method == "POST":
         flash(
