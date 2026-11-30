@@ -3,7 +3,7 @@ import unittest
 from tinydb import TinyDB
 from tinydb.storages import MemoryStorage
 
-from app import app
+from app import create_app
 from app.products import storage
 
 
@@ -11,26 +11,18 @@ class ProductBlueprintTestCase(unittest.TestCase):
 
     def setUp(self):
         self.original_products_table = storage.products_table
-        self.original_testing = app.config.get("TESTING")
-        self.had_csrf_setting = "WTF_CSRF_ENABLED" in app.config
-        self.original_csrf_setting = app.config.get("WTF_CSRF_ENABLED")
+        self.app = create_app("testing")
 
         self.test_db = TinyDB(storage=MemoryStorage)
         storage.products_table = self.test_db.table("products")
 
-        app.config["TESTING"] = True
-        app.config["WTF_CSRF_ENABLED"] = False
-        self.client = app.test_client()
+        self.app.config["WTF_CSRF_ENABLED"] = False
+        self.client = self.app.test_client()
 
     def tearDown(self):
         storage.products_table = self.original_products_table
         self.test_db.close()
 
-        app.config["TESTING"] = self.original_testing
-        if self.had_csrf_setting:
-            app.config["WTF_CSRF_ENABLED"] = self.original_csrf_setting
-        else:
-            app.config.pop("WTF_CSRF_ENABLED", None)
 
     def add_test_product(self):
         return storage.create_product(

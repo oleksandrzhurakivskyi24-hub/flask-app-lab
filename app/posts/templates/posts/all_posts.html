@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="mb-0">Опубліковані пости</p>
+    <a class="btn btn-primary" href="{{ url_for('posts.create_post') }}">
+        Додати пост
+    </a>
+</div>
+
+{% if posts %}
+    <div class="list-group">
+        {% for post in posts %}
+            <article class="list-group-item mb-3 rounded">
+                <h2 class="h4">
+                    <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+                <p class="text-muted mb-2">
+                    {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
+                    · {{ post.category }} · {{ post.author }}
+                </p>
+                <p>{{ post.content[:100] }}{% if post.content|length > 100 %}…{% endif %}</p>
+                <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
+                    Читати далі
+                </a>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Поки що постів немає.</p>
+{% endif %}
+{% endblock %}

@@ -8,3 +8,5 @@ post_bp = Blueprint(
     template_folder="templates",
     static_folder="static",
 )
+
+from app.posts import views

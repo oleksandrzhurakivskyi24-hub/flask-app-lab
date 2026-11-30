@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article>
+    <p class="text-muted">
+        {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
+        · {{ post.category }} · {{ post.author }}
+    </p>
+    <p class="text-break">{{ post.content }}</p>
+</article>
+
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('posts.update_post', post_id=post.id) }}">
+        Редагувати
+    </a>
+    <a class="btn btn-danger" href="{{ url_for('posts.delete_post', post_id=post.id) }}">
+        Видалити
+    </a>
+    <a class="btn btn-secondary" href="{{ url_for('posts.all_posts') }}">
+        До списку
+    </a>
+</div>
+{% endblock %}

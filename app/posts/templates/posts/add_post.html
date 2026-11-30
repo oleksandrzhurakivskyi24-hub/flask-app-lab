@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "includes/_form_macros.html" import render_field %}
+
+{% block content %}
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {{ render_field(form.title) }}
+    {{ render_field(form.content) }}
+    {{ render_field(form.enabled, class_name="form-check-input") }}
+    {{ render_field(form.publish_date) }}
+    {{ render_field(form.category) }}
+    {{ render_field(form.submit) }}
+</form>
+
+<a class="btn btn-secondary" href="{{ url_for('posts.all_posts') }}">
+    До списку постів
+</a>
+{% endblock %}
