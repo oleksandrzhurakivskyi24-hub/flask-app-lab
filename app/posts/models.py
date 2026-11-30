@@ -18,6 +18,8 @@ class Post(db.Model):
             native_enum=False,
         ),
     )
+    is_active = db.mapped_column(db.Boolean, default=True)
+    author = db.mapped_column(db.String(20), default="Anonymous")
 
     def __repr__(self):
         return f"<Post {self.title!r}>"
