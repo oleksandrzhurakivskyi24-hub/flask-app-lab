@@ -1,7 +1,19 @@
 {% extends "base.html" %}
 
+{% block css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('posts.static', filename='css/posts.css') }}"
+>
+{% endblock %}
+
 {% block content %}
 <article>
+    <img
+        class="post-detail-image mb-4"
+        src="{{ url_for('posts.static', filename='img/default.jpg') }}"
+        alt="Зображення для поста {{ post.title }}"
+    >
     <p class="text-muted">
         {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
         · {{ post.category }} · {{ post.author }}

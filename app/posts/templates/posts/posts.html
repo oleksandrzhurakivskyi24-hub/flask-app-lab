@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('posts.static', filename='css/posts.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+<div class="posts-toolbar">
+    <p class="mb-0">Опубліковані пости</p>
+    <a class="btn btn-primary" href="{{ url_for('posts.create_post') }}">
+        Add Post
+    </a>
+</div>
+
+{% if posts %}
+    <div class="post-grid">
+        {% for post in posts %}
+            <article class="post-card">
+                <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
+                    <img
+                        class="post-card-image"
+                        src="{{ url_for('posts.static', filename='img/default.jpg') }}"
+                        alt="Зображення для поста {{ post.title }}"
+                    >
+                </a>
+                <div class="post-card-body">
+                    <p class="post-meta">
+                        {{ post.category }}
+                        <span aria-hidden="true">·</span>
+                        {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
+                    </p>
+                    <h2 class="h4">
+                        <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
+                            {{ post.title }}
+                        </a>
+                    </h2>
+                    <p>{{ post.content[:100] }}{% if post.content|length > 100 %}…{% endif %}</p>
+                    <div class="post-card-footer">
+                        <span>Автор: {{ post.author }}</span>
+                        <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
+                            Читати далі
+                        </a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="posts-empty">Поки що постів немає.</p>
+{% endif %}
+{% endblock %}

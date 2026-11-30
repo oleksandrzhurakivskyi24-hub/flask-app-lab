@@ -26,7 +26,7 @@ def all_posts():
     )
     posts = db.session.scalars(stmt).all()
     return render_template(
-        "posts/all_posts.html",
+        "posts/posts.html",
         posts=posts,
         title="Усі пости",
     )
