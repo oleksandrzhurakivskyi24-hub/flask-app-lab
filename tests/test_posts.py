@@ -3,6 +3,7 @@ from datetime import datetime
 
 from app import create_app, db
 from app.posts.models import Post
+from app.users.models import User
 
 
 class PostCrudTestCase(unittest.TestCase):
@@ -12,6 +13,11 @@ class PostCrudTestCase(unittest.TestCase):
         self.client = self.app.test_client()
         with self.app.app_context():
             db.create_all()
+            author = User(username="post-author", email="post-author@example.com")
+            author.set_password("test-pass-123")
+            db.session.add(author)
+            db.session.commit()
+            self.author_id = author.id
 
     def tearDown(self):
         with self.app.app_context():
@@ -24,6 +30,7 @@ class PostCrudTestCase(unittest.TestCase):
             "content": "A post used in a CRUD test.",
             "posted": datetime(2026, 1, 1, 12, 0),
             "category": "news",
+            "author_id": self.author_id,
         }
         values.update(overrides)
         with self.app.app_context():
@@ -39,11 +46,12 @@ class PostCrudTestCase(unittest.TestCase):
             "enabled": "y",
             "publish_date": "2026-11-30T12:30",
             "category": "publication",
+            "author_id": str(self.author_id),
         }
         values.update(overrides)
         return values
 
-    def test_create_post_defaults_author_to_anonymous(self):
+    def test_create_post_uses_selected_author(self):
         response = self.client.post(
             "/post/create",
             data=self.valid_form_data(),
@@ -53,18 +61,8 @@ class PostCrudTestCase(unittest.TestCase):
         with self.app.app_context():
             post = db.session.scalar(db.select(Post))
             self.assertEqual(post.title, "New post")
-            self.assertEqual(post.author, "Anonymous")
+            self.assertEqual(post.author.username, "post-author")
             self.assertTrue(post.is_active)
-
-    def test_create_post_uses_session_username(self):
-        with self.client.session_transaction() as session:
-            session["username"] = "student"
-
-        self.client.post("/post/create", data=self.valid_form_data())
-
-        with self.app.app_context():
-            post = db.session.scalar(db.select(Post))
-            self.assertEqual(post.author, "student")
 
     def test_post_list_shows_only_active_posts_in_descending_date_order(self):
         self.create_post(title="Older", posted=datetime(2026, 1, 1))
