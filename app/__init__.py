@@ -1,6 +1,7 @@
 import os
 
 from flask import Blueprint, Flask, render_template
+from flask_bcrypt import Bcrypt
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
@@ -16,6 +17,7 @@ metadata = MetaData(
 )
 db = SQLAlchemy(metadata=metadata)
 migrate = Migrate()
+bcrypt = Bcrypt()
 main_bp = Blueprint("main", __name__)
 
 
@@ -30,6 +32,7 @@ def create_app(config_name="development"):
     app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
     app.config["SQLALCHEMY_ECHO"] = True
 
+    bcrypt.init_app(app)
     db.init_app(app)
     migrate.init_app(app, db)
 

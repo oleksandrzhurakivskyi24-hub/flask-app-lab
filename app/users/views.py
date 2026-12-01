@@ -7,7 +7,10 @@ from flask import (
     session,
     make_response,
 )
+from app import db
 from app.users import user_bp
+from app.users.forms import RegistrationForm
+from app.users.models import User
 
 
 @user_bp.route("/hi/<name>")
@@ -28,9 +31,30 @@ def admin():
         url_for("users.greetings", name="ADMINISTRATOR", age=45)
     )
 
-# Облікові дані — без бази даних
+# Тимчасовий демо-вхід буде замінено входом через БД у наступному кроці.
 DEMO_USERNAME = "student"
 DEMO_PASSWORD = "qwerty123"
+
+
+@user_bp.route("/register", methods=["GET", "POST"])
+def register():
+    form = RegistrationForm()
+    if form.validate_on_submit():
+        user = User(
+            username=form.username.data,
+            email=form.email.data,
+        )
+        user.set_password(form.password.data)
+        db.session.add(user)
+        db.session.commit()
+        flash("Реєстрація успішна. Тепер увійдіть у систему.", "success")
+        return redirect(url_for("users.login"))
+
+    return render_template(
+        "users/register.html",
+        form=form,
+        title="Реєстрація",
+    )
 
 
 @user_bp.route("/login", methods=["GET", "POST"])
