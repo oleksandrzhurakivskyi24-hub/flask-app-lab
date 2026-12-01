@@ -89,6 +89,16 @@ def account():
     )
 
 
+@user_bp.route("/all")
+def all_users():
+    users = db.session.scalars(db.select(User).order_by(User.id)).all()
+    return render_template(
+        "users/all_users.html",
+        users=users,
+        title="Користувачі",
+    )
+
+
 @user_bp.route("/profile")
 def profile():
     username = session.get("username")

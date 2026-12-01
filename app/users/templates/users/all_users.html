@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h4">Зареєстровані користувачі</h2>
+        <p>Кількість користувачів: <strong>{{ users|length }}</strong></p>
+
+        {% if users %}
+            <ul class="list-group">
+                {% for user in users %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>{{ user.username }}</span>
+                        <span class="text-muted">{{ user.email }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="mb-0">Поки що користувачів не зареєстровано.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
