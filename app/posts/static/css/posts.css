@@ -66,6 +66,36 @@
     object-fit: cover;
 }
 
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.post-tags-label {
+    color: #52657d;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.post-card-tags {
+    margin: 0.75rem 0;
+}
+
+.post-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #d0e1f9;
+    border-radius: 999px;
+    background: #e8f1ff;
+    color: #204a87;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
 .posts-empty {
     padding: 2rem;
     border: 1px dashed #b8c5d6;

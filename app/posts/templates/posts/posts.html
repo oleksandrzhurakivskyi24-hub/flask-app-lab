@@ -38,6 +38,14 @@
                         </a>
                     </h2>
                     <p>{{ post.content[:100] }}{% if post.content|length > 100 %}…{% endif %}</p>
+                    {% if post.tags %}
+                        <div class="post-tags post-card-tags" aria-label="Теги поста">
+                            <span class="post-tags-label">Теги:</span>
+                            {% for tag in post.tags %}
+                                <span class="post-tag">{{ tag.name }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                     <div class="post-card-footer">
                         <span>Автор: {{ post.author.username if post.author else "Не призначено" }}</span>
                         <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">

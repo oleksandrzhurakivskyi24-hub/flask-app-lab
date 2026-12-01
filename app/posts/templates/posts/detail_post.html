@@ -19,6 +19,14 @@
         · {{ post.category }} · {{ post.author.username if post.author else "Не призначено" }}
     </p>
     <p class="text-break">{{ post.content }}</p>
+    {% if post.tags %}
+        <div class="post-tags" aria-label="Теги поста">
+            <span class="post-tags-label">Теги:</span>
+            {% for tag in post.tags %}
+                <span class="post-tag">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
 </article>
 
 <div class="d-flex gap-2">
