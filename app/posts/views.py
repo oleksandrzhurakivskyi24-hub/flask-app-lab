@@ -3,7 +3,7 @@ from flask import abort, flash, redirect, render_template, url_for
 from app import db
 from app.posts import post_bp
 from app.posts.forms import DeletePostForm, PostForm
-from app.posts.models import Post
+from app.posts.models import Post, Tag
 from app.users.models import User
 
 
@@ -15,11 +15,19 @@ def populate_post(post, form):
     post.posted = form.publish_date.data
     post.category = form.category.data
     post.author_id = form.author_id.data
+    tag_ids = form.tags.data or []
+    post.tags = (
+        db.session.scalars(db.select(Tag).where(Tag.id.in_(tag_ids))).all()
+        if tag_ids
+        else []
+    )
 
 
-def populate_author_choices(form):
+def populate_form_choices(form):
     authors = db.session.scalars(db.select(User).order_by(User.id)).all()
     form.author_id.choices = [(author.id, author.username) for author in authors]
+    tags = db.session.scalars(db.select(Tag).order_by(Tag.name)).all()
+    form.tags.choices = [(tag.id, tag.name) for tag in tags]
 
 
 @post_bp.route("", methods=["GET"])
@@ -40,7 +48,7 @@ def all_posts():
 @post_bp.route("/create", methods=["GET", "POST"])
 def create_post():
     form = PostForm()
-    populate_author_choices(form)
+    populate_form_choices(form)
     if form.validate_on_submit():
         post = Post()
         populate_post(post, form)
@@ -73,11 +81,12 @@ def post_detail(post_id):
 def update_post(post_id):
     post = db.get_or_404(Post, post_id)
     form = PostForm(obj=post)
-    populate_author_choices(form)
+    populate_form_choices(form)
 
     if not form.is_submitted():
         form.enabled.data = post.is_active
         form.publish_date.data = post.posted
+        form.tags.data = [tag.id for tag in post.tags]
 
     if form.validate_on_submit():
         populate_post(post, form)
