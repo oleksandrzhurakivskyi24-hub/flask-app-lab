@@ -28,6 +28,7 @@ def create_app(config_name="development"):
     config_class = config_by_name.get(config_name, config_by_name["development"])
     app.config.from_object(config_class)
     app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
+    app.config["SQLALCHEMY_ECHO"] = True
 
     db.init_app(app)
     migrate.init_app(app, db)
