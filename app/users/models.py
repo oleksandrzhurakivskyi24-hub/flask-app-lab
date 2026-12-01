@@ -8,6 +8,7 @@ class User(db.Model):
     username = db.mapped_column(db.String(80), nullable=False, unique=True)
     email = db.mapped_column(db.String(120), nullable=False, unique=True)
     password = db.mapped_column(db.String(255), nullable=False)
+    posts = db.relationship("Post", back_populates="author")
 
     def __repr__(self):
         return f"<User {self.username!r}>"

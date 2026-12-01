@@ -1,4 +1,4 @@
-from flask import abort, flash, redirect, render_template, session, url_for
+from flask import abort, flash, redirect, render_template, url_for
 
 from app import db
 from app.posts import post_bp
@@ -6,15 +6,13 @@ from app.posts.forms import DeletePostForm, PostForm
 from app.posts.models import Post
 
 
-def populate_post(post, form, author=None):
+def populate_post(post, form):
     """Copy form fields to their corresponding Post model attributes."""
     post.title = form.title.data.strip()
     post.content = form.content.data.strip()
     post.is_active = form.enabled.data
     post.posted = form.publish_date.data
     post.category = form.category.data
-    if author is not None:
-        post.author = author[:20] or "Anonymous"
 
 
 @post_bp.route("", methods=["GET"])
@@ -37,7 +35,7 @@ def create_post():
     form = PostForm()
     if form.validate_on_submit():
         post = Post()
-        populate_post(post, form, session.get("username", "Anonymous"))
+        populate_post(post, form)
         db.session.add(post)
         db.session.commit()
         flash("Post added successfully", "success")

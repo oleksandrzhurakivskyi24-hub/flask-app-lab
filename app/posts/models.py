@@ -19,7 +19,12 @@ class Post(db.Model):
         ),
     )
     is_active = db.mapped_column(db.Boolean, default=True)
-    author = db.mapped_column(db.String(20), default="Anonymous")
+    author_id = db.mapped_column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=True,
+    )
+    author = db.relationship("User", back_populates="posts")
 
     def __repr__(self):
         return f"<Post {self.title!r}>"

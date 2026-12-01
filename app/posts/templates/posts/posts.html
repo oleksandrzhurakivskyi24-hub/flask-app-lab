@@ -39,7 +39,7 @@
                     </h2>
                     <p>{{ post.content[:100] }}{% if post.content|length > 100 %}…{% endif %}</p>
                     <div class="post-card-footer">
-                        <span>Автор: {{ post.author }}</span>
+                        <span>Автор: {{ post.author.username if post.author else "Не призначено" }}</span>
                         <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
                             Читати далі
                         </a>

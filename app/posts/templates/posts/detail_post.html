@@ -16,7 +16,7 @@
     >
     <p class="text-muted">
         {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
-        · {{ post.category }} · {{ post.author }}
+        · {{ post.category }} · {{ post.author.username if post.author else "Не призначено" }}
     </p>
     <p class="text-break">{{ post.content }}</p>
 </article>
