@@ -14,7 +14,11 @@ class User(db.Model):
         self.password = bcrypt.generate_password_hash(raw_password).decode("utf-8")
 
     def check_password(self, raw_password):
-        return bcrypt.check_password_hash(self.password, raw_password)
+        try:
+            return bcrypt.check_password_hash(self.password, raw_password)
+        except ValueError:
+            # Older demo users may still have plain-text passwords in SQLite.
+            return False
 
     def __repr__(self):
         return f"<User {self.username!r}>"

@@ -31,11 +31,6 @@ def admin():
         url_for("users.greetings", name="ADMINISTRATOR", age=45)
     )
 
-# Тимчасовий демо-вхід буде замінено входом через БД у наступному кроці.
-DEMO_USERNAME = "student"
-DEMO_PASSWORD = "qwerty123"
-
-
 @user_bp.route("/register", methods=["GET", "POST"])
 def register():
     form = RegistrationForm()
@@ -62,14 +57,14 @@ def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
+        user = db.session.scalar(
+            db.select(User).where(User.username == username)
+        )
 
-        if (
-            username == DEMO_USERNAME
-            and password == DEMO_PASSWORD
-        ):
-            session["username"] = username
+        if user is not None and user.check_password(password):
+            session["username"] = user.username
             flash("Ви успішно увійшли в систему.", "success")
-            return redirect(url_for("users.profile"))
+            return redirect(url_for("users.account"))
 
         flash("Неправильне ім'я користувача або пароль.", "error")
         return redirect(url_for("users.login"))
@@ -77,6 +72,20 @@ def login():
     return render_template(
         "users/login.html",
         title="Вхід",
+    )
+
+
+@user_bp.route("/account")
+def account():
+    username = session.get("username")
+    if not username:
+        flash("Спочатку увійдіть у систему.", "warning")
+        return redirect(url_for("users.login"))
+
+    return render_template(
+        "users/account.html",
+        username=username,
+        title="Обліковий запис",
     )
 
 
