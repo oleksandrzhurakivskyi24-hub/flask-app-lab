@@ -7,6 +7,7 @@ from flask import (
     session,
     make_response,
 )
+from flask_login import current_user, login_required, login_user, logout_user
 from app import db
 from app.users import user_bp
 from app.users.forms import RegistrationForm
@@ -42,8 +43,10 @@ def register():
         user.set_password(form.password.data)
         db.session.add(user)
         db.session.commit()
-        flash("Реєстрація успішна. Тепер увійдіть у систему.", "success")
-        return redirect(url_for("users.login"))
+        login_user(user)
+        session["username"] = user.username
+        flash("Реєстрація успішна. Ви увійшли в систему.", "success")
+        return redirect(url_for("users.account"))
 
     return render_template(
         "users/register.html",
@@ -62,6 +65,7 @@ def login():
         )
 
         if user is not None and user.check_password(password):
+            login_user(user)
             session["username"] = user.username
             flash("Ви успішно увійшли в систему.", "success")
             return redirect(url_for("users.account"))
@@ -76,20 +80,17 @@ def login():
 
 
 @user_bp.route("/account")
+@login_required
 def account():
-    username = session.get("username")
-    if not username:
-        flash("Спочатку увійдіть у систему.", "warning")
-        return redirect(url_for("users.login"))
-
     return render_template(
         "users/account.html",
-        username=username,
+        username=current_user.username,
         title="Обліковий запис",
     )
 
 
 @user_bp.route("/all")
+@login_required
 def all_users():
     users = db.session.scalars(db.select(User).order_by(User.id)).all()
     return render_template(
@@ -100,13 +101,9 @@ def all_users():
 
 
 @user_bp.route("/profile")
+@login_required
 def profile():
-    username = session.get("username")
-
-    if not username:
-        flash("Спочатку увійдіть у систему.", "warning")
-        return redirect(url_for("users.login"))
-
+    username = current_user.username
     theme = request.cookies.get("theme", "light")
 
     # Приховуємо службову cookie session, щоб не показувати в таблиці підписані дані Flask-сесії.
@@ -127,6 +124,7 @@ def profile():
 
 @user_bp.route("/logout", methods=["POST"])
 def logout():
+    logout_user()
     session.pop("username", None)
     flash("Ви вийшли із системи.", "info")
     return redirect(url_for("users.login"))

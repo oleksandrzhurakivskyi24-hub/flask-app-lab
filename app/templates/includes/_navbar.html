@@ -33,15 +33,6 @@
                 <li class="nav-item">
                     <a
                         class="nav-link"
-                        href="{{ url_for('users.register') }}"
-                    >
-                        Реєстрація
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a
-                        class="nav-link"
                         href="{{ url_for('main.contact') }}"
                     >
                         Контакти
@@ -63,29 +54,41 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('users.all_users') }}">
-                        Користувачі
-                    </a>
-                </li>
+                {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.all_users') }}">
+                            Усі користувачі
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.account') }}">
+                            Профіль
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
 
-                <li class="nav-item">
-                    <a
-                        class="nav-link"
-                        href="{{ url_for('users.login') }}"
-                    >
-                        Вхід
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a
-                        class="nav-link"
-                        href="{{ url_for('users.profile') }}"
-                    >
-                        Профіль
-                    </a>
-                </li>
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <form class="m-0" action="{{ url_for('users.logout') }}" method="POST">
+                            <button class="nav-link border-0 bg-transparent text-white" type="submit">
+                                Вихід
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.register') }}">
+                            Реєстрація
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.login') }}">
+                            Вхід
+                        </a>
+                    </li>
+                {% endif %}
             </ul>
         </div>
     </div>

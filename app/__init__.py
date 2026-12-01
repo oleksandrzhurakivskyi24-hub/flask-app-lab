@@ -2,6 +2,7 @@ import os
 
 from flask import Blueprint, Flask, render_template
 from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
@@ -18,6 +19,7 @@ metadata = MetaData(
 db = SQLAlchemy(metadata=metadata)
 migrate = Migrate()
 bcrypt = Bcrypt()
+login_manager = LoginManager()
 main_bp = Blueprint("main", __name__)
 
 
@@ -33,6 +35,10 @@ def create_app(config_name="development"):
     app.config["SQLALCHEMY_ECHO"] = True
 
     bcrypt.init_app(app)
+    login_manager.login_view = "users.login"
+    login_manager.login_message = "Спочатку увійдіть у систему."
+    login_manager.login_message_category = "warning"
+    login_manager.init_app(app)
     db.init_app(app)
     migrate.init_app(app, db)
 

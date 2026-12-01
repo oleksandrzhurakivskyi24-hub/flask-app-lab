@@ -1,7 +1,8 @@
 from app import bcrypt, db
+from flask_login import UserMixin
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     __tablename__ = "users"
 
     id = db.mapped_column(db.Integer, primary_key=True)
