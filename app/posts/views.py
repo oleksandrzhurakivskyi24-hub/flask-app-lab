@@ -4,6 +4,7 @@ from app import db
 from app.posts import post_bp
 from app.posts.forms import DeletePostForm, PostForm
 from app.posts.models import Post
+from app.users.models import User
 
 
 def populate_post(post, form):
@@ -13,6 +14,12 @@ def populate_post(post, form):
     post.is_active = form.enabled.data
     post.posted = form.publish_date.data
     post.category = form.category.data
+    post.author_id = form.author_id.data
+
+
+def populate_author_choices(form):
+    authors = db.session.scalars(db.select(User).order_by(User.id)).all()
+    form.author_id.choices = [(author.id, author.username) for author in authors]
 
 
 @post_bp.route("", methods=["GET"])
@@ -33,6 +40,7 @@ def all_posts():
 @post_bp.route("/create", methods=["GET", "POST"])
 def create_post():
     form = PostForm()
+    populate_author_choices(form)
     if form.validate_on_submit():
         post = Post()
         populate_post(post, form)
@@ -65,6 +73,7 @@ def post_detail(post_id):
 def update_post(post_id):
     post = db.get_or_404(Post, post_id)
     form = PostForm(obj=post)
+    populate_author_choices(form)
 
     if not form.is_submitted():
         form.enabled.data = post.is_active
