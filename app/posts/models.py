@@ -3,6 +3,13 @@ from datetime import datetime
 from app import db
 
 
+post_tags = db.Table(
+    "post_tags",
+    db.Column("post_id", db.Integer, db.ForeignKey("post.id"), primary_key=True),
+    db.Column("tag_id", db.Integer, db.ForeignKey("tags.id"), primary_key=True),
+)
+
+
 class Post(db.Model):
     id = db.mapped_column(db.Integer, primary_key=True)
     title = db.mapped_column(db.String(150), nullable=False)
@@ -25,6 +32,18 @@ class Post(db.Model):
         nullable=True,
     )
     author = db.relationship("User", back_populates="posts")
+    tags = db.relationship("Tag", secondary=post_tags, back_populates="posts")
 
     def __repr__(self):
         return f"<Post {self.title!r}>"
+
+
+class Tag(db.Model):
+    __tablename__ = "tags"
+
+    id = db.mapped_column(db.Integer, primary_key=True)
+    name = db.mapped_column(db.String(50), nullable=False, unique=True)
+    posts = db.relationship("Post", secondary=post_tags, back_populates="tags")
+
+    def __repr__(self):
+        return f"<Tag {self.name!r}>"
