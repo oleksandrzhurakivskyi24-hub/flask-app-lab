@@ -33,6 +33,9 @@ class Post(db.Model):
     )
     author = db.relationship("User", back_populates="posts")
     tags = db.relationship("Tag", secondary=post_tags, back_populates="posts")
+    image = db.mapped_column(db.String(255))
+    likes = db.relationship("Like", back_populates="post", cascade="all, delete-orphan")
+    comments = db.relationship("Comment", back_populates="post", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Post {self.title!r}>"
@@ -47,3 +50,26 @@ class Tag(db.Model):
 
     def __repr__(self):
         return f"<Tag {self.name!r}>"
+
+
+class Like(db.Model):
+    __tablename__ = "likes"
+    id = db.mapped_column(db.Integer, primary_key=True)
+    user_id = db.mapped_column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    post_id = db.mapped_column(db.Integer, db.ForeignKey("post.id", ondelete="CASCADE"), nullable=False)
+    created_at = db.mapped_column(db.DateTime, default=datetime.utcnow, nullable=False)
+    __table_args__ = (db.UniqueConstraint("user_id", "post_id", name="uq_like_user_post"),)
+    user = db.relationship("User")
+    post = db.relationship("Post", back_populates="likes")
+
+
+class Comment(db.Model):
+    __tablename__ = "comments"
+    id = db.mapped_column(db.Integer, primary_key=True)
+    content = db.mapped_column(db.String(2000), nullable=False)
+    created_at = db.mapped_column(db.DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = db.mapped_column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+    user_id = db.mapped_column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    post_id = db.mapped_column(db.Integer, db.ForeignKey("post.id", ondelete="CASCADE"), nullable=False)
+    user = db.relationship("User")
+    post = db.relationship("Post", back_populates="comments")
