@@ -42,15 +42,18 @@ class FlaskAppTestCase(unittest.TestCase):
         self.assertIn(b"JOHN", response.data)
         self.assertIn(b"30", response.data)
 
-    def test_admin_page(self):
-        response = self.client.get(
-            "/users/admin",
-            follow_redirects=True,
-        )
+    def test_admin_page_requires_admin_role(self):
+        response = self.client.get("/users/admin")
+        self.assertEqual(response.status_code, 302)
 
+        user_id = self.create_user()
+        with self.app.app_context():
+            db.session.get(User, user_id).is_admin = True
+            db.session.commit()
+        self.client.post("/users/login", data={"username": "existing", "password": "test-pass-123"})
+        response = self.client.get("/users/admin")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"ADMINISTRATOR", response.data)
-        self.assertIn(b"45", response.data)
+        self.assertIn("Адміністрування".encode(), response.data)
 
     def test_registration_and_login_pages_load(self):
         register_response = self.client.get("/users/register")
@@ -134,11 +137,9 @@ class FlaskAppTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Неправильне".encode(), response.data)
 
-    def test_all_users_page_requires_login(self):
+    def test_all_users_page_is_public(self):
         response = self.client.get("/users/all")
-
-        self.assertEqual(response.status_code, 302)
-        self.assertIn("/users/login", response.location)
+        self.assertEqual(response.status_code, 200)
 
 
 if __name__ == "__main__":

@@ -42,7 +42,10 @@ def save_post_image(file_storage):
     ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
     if ext not in {"png", "jpg", "jpeg", "webp"}:
         raise ValueError("Дозволені формати: PNG, JPG, JPEG, WEBP.")
-    folder = Path(current_app.root_path) / "posts" / "static" / "uploads"
+    folder = Path(current_app.config.get(
+        "POST_UPLOAD_FOLDER",
+        Path(current_app.root_path) / "posts" / "static" / "uploads",
+    ))
     folder.mkdir(parents=True, exist_ok=True)
     filename = f"{uuid4().hex}.{ext}"
     file_storage.save(folder / filename)
@@ -52,7 +55,10 @@ def save_post_image(file_storage):
 def delete_post_image(relative_path):
     if not relative_path or not relative_path.startswith("uploads/"):
         return
-    folder = (Path(current_app.root_path) / "posts" / "static" / "uploads").resolve()
+    folder = Path(current_app.config.get(
+        "POST_UPLOAD_FOLDER",
+        Path(current_app.root_path) / "posts" / "static" / "uploads",
+    )).resolve()
     path = (folder / relative_path.removeprefix("uploads/")).resolve()
     if path.parent == folder and path.is_file():
         path.unlink()

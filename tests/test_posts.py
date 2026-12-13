@@ -18,6 +18,14 @@ class PostCrudTestCase(unittest.TestCase):
             db.session.add(author)
             db.session.commit()
             self.author_id = author.id
+        self.login()
+
+    def login(self):
+        response = self.client.post(
+            "/users/login",
+            data={"username": "post-author", "password": "test-pass-123"},
+        )
+        self.assertEqual(response.status_code, 302)
 
     def tearDown(self):
         with self.app.app_context():

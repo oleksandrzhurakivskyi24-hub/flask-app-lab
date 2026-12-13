@@ -145,7 +145,10 @@ def edit_profile():
             if extension not in {"png", "jpg", "jpeg", "webp"}:
                 form.avatar.errors.append("Дозволені PNG, JPG, JPEG та WEBP.")
                 return render_template("users/edit_profile.html", form=form, title="Редагувати профіль")
-            upload_dir = Path(current_app.root_path) / "static" / "uploads"
+            upload_dir = Path(current_app.config.get(
+                "AVATAR_UPLOAD_FOLDER",
+                Path(current_app.root_path) / "static" / "uploads",
+            ))
             upload_dir.mkdir(parents=True, exist_ok=True)
             stored_name = f"{uuid4().hex}.{extension}"
             image.save(upload_dir / stored_name)
