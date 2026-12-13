@@ -3,6 +3,7 @@ import os
 from flask import Blueprint, Flask, render_template
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
+from flask_wtf.csrf import generate_csrf
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
@@ -52,6 +53,10 @@ def create_app(config_name="development"):
     app.register_blueprint(user_bp)
     app.register_blueprint(products_bp)
     app.register_blueprint(post_bp)
+
+    @app.context_processor
+    def inject_csrf_token():
+        return {"csrf_token": generate_csrf}
 
     @app.errorhandler(404)
     def page_not_found(error):
