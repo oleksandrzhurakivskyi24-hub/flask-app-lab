@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "includes/_form_macros.html" import render_field %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card card-body">{{ form.hidden_tag() }}{{ render_field(form.username) }}{{ render_field(form.bio) }}{{ render_field(form.avatar) }}{{ render_field(form.email_notifications, class_name="form-check-input") }}{{ render_field(form.submit) }}</form>
+{% endblock %}

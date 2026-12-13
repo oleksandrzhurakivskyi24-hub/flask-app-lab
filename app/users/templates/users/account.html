@@ -4,7 +4,9 @@
 <section class="card shadow-sm">
     <div class="card-body">
         <h2 class="h4">Вітаємо, {{ username }}!</h2>
-        <p class="mb-0">Ви увійшли у свій обліковий запис.</p>
+        <p>Ви увійшли у свій обліковий запис.</p>
+        <a class="btn btn-primary" href="{{ url_for('users.public_profile', user_id=current_user.id) }}">Переглянути профіль</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('users.edit_profile') }}">Редагувати профіль</a>
     </div>
 </section>
 {% endblock %}

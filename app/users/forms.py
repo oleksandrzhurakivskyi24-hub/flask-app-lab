@@ -1,6 +1,8 @@
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, StringField, SubmitField
+from wtforms import PasswordField, StringField, SubmitField, TextAreaField, BooleanField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
+from wtforms import FileField
+from flask_wtf.file import FileAllowed
 
 from app import db
 from app.users.models import User
@@ -53,3 +55,11 @@ class RegistrationForm(FlaskForm):
         )
         if existing_user is not None:
             raise ValidationError("Ця електронна пошта вже зареєстрована.")
+
+
+class ProfileForm(FlaskForm):
+    username = StringField("Ім’я користувача", validators=[DataRequired(), Length(min=3, max=80)])
+    bio = TextAreaField("Про себе", validators=[Length(max=500)])
+    email_notifications = BooleanField("Отримувати email-сповіщення")
+    avatar = FileField("Фото профілю", validators=[FileAllowed(["png", "jpg", "jpeg", "webp"], "Дозволені PNG, JPG, JPEG та WEBP.")])
+    submit = SubmitField("Зберегти профіль")
