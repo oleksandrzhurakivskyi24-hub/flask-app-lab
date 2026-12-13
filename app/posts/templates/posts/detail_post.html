@@ -11,14 +11,14 @@
 <article>
     <img
         class="post-detail-image mb-4"
-        src="{{ url_for('posts.static', filename='img/default.jpg') }}"
+        src="{{ url_for('posts.static', filename=post.image or 'img/default.jpg') }}"
         alt="Зображення для поста {{ post.title }}"
     >
     <p class="text-muted">
         {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
         · {{ post.category }} · {{ post.author.username if post.author else "Не призначено" }}
     </p>
-    <p class="text-break">{{ post.content }}</p>
+    <div class="post-content">{{ safe_content|safe }}</div>
     {% if post.tags %}
         <div class="post-tags" aria-label="Теги поста">
             <span class="post-tags-label">Теги:</span>
@@ -29,15 +29,26 @@
     {% endif %}
 </article>
 
-<div class="d-flex gap-2">
+<div class="d-flex gap-2 mb-4">
+    {% if current_user.is_authenticated and (current_user.is_admin or current_user.id == post.author_id) %}
     <a class="btn btn-primary" href="{{ url_for('posts.update_post', post_id=post.id) }}">
         Редагувати
     </a>
     <a class="btn btn-danger" href="{{ url_for('posts.delete_post', post_id=post.id) }}">
         Видалити
     </a>
+    {% endif %}
+    {% if current_user.is_authenticated %}<form method="post" action="{{ url_for('posts.toggle_like', post_id=post.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-danger">♥ {{ post.likes|length }}</button></form>{% else %}<span class="btn btn-outline-danger disabled">♥ {{ post.likes|length }}</span>{% endif %}
     <a class="btn btn-secondary" href="{{ url_for('posts.all_posts') }}">
         До списку
     </a>
 </div>
+
+<section class="mt-4">
+    <h2 class="h4">Коментарі ({{ post.comments|length }})</h2>
+    {% if current_user.is_authenticated %}<form method="post" action="{{ url_for('posts.add_comment', post_id=post.id) }}">{{ comment_form.hidden_tag() }}{{ comment_form.content(class_='form-control mb-2', rows=3) }}{{ comment_form.submit(class_='btn btn-primary') }}</form>{% else %}<p><a href="{{ url_for('users.login') }}">Увійдіть</a>, щоб коментувати.</p>{% endif %}
+    {% for comment in post.comments|sort(attribute='created_at') %}<article class="border rounded p-3 mt-3"><div class="d-flex justify-content-between"><strong><a href="{{ url_for('users.public_profile', user_id=comment.user.id) }}">{{ comment.user.username }}</a></strong><small>{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</small></div><p class="mb-2">{{ comment.content }}</p>
+    {% if current_user.is_authenticated and (current_user.is_admin or current_user.id == comment.user_id) %}<form class="d-flex gap-2" method="post" action="{{ url_for('posts.update_comment', comment_id=comment.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="form-control" name="content" value="{{ comment.content }}" maxlength="2000" required><button class="btn btn-sm btn-outline-primary">Зберегти</button></form>{% endif %}
+    {% if current_user.is_authenticated and (current_user.is_admin or current_user.id == comment.user_id or current_user.id == post.author_id) %}<form method="post" action="{{ url_for('posts.delete_comment', comment_id=comment.id) }}" class="mt-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Видалити</button></form>{% endif %}</article>{% else %}<p>Коментарів поки немає.</p>{% endfor %}
+</section>
 {% endblock %}

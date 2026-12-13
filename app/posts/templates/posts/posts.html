@@ -9,20 +9,24 @@
 
 {% block content %}
 <div class="posts-toolbar">
-    <p class="mb-0">Опубліковані пости</p>
-    <a class="btn btn-primary" href="{{ url_for('posts.create_post') }}">
-        Add Post
-    </a>
+    <p class="mb-0">Стрічка публікацій</p>
+    {% if current_user.is_authenticated %}<a class="btn btn-primary" href="{{ url_for('posts.create_post') }}">Нова публікація</a>{% endif %}
 </div>
 
-{% if posts %}
+<form class="row g-2 my-3" method="get">
+    <div class="col"><input class="form-control" name="q" value="{{ query }}" placeholder="Пошук публікацій"></div>
+    <div class="col-auto"><button class="btn btn-outline-primary">Знайти</button></div>
+    {% if current_user.is_authenticated %}<div class="col-auto"><a class="btn btn-outline-secondary" href="{{ url_for('posts.all_posts', feed='following') }}">Від підписок</a></div>{% endif %}
+</form>
+
+{% if posts.items %}
     <div class="post-grid">
         {% for post in posts %}
             <article class="post-card">
                 <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
                     <img
                         class="post-card-image"
-                        src="{{ url_for('posts.static', filename='img/default.jpg') }}"
+                        src="{{ url_for('posts.static', filename=post.image or 'img/default.jpg') }}"
                         alt="Зображення для поста {{ post.title }}"
                     >
                 </a>
@@ -37,7 +41,7 @@
                             {{ post.title }}
                         </a>
                     </h2>
-                    <p>{{ post.content[:100] }}{% if post.content|length > 100 %}…{% endif %}</p>
+                    <div>{{ post.content|striptags|truncate(140) }}</div>
                     {% if post.tags %}
                         <div class="post-tags post-card-tags" aria-label="Теги поста">
                             <span class="post-tags-label">Теги:</span>
@@ -47,7 +51,7 @@
                         </div>
                     {% endif %}
                     <div class="post-card-footer">
-                        <span>Автор: {{ post.author.username if post.author else "Не призначено" }}</span>
+                        <span>Автор: <a href="{{ url_for('users.public_profile', user_id=post.author.id) }}">{{ post.author.username if post.author else "Не призначено" }}</a></span>
                         <a href="{{ url_for('posts.post_detail', post_id=post.id) }}">
                             Читати далі
                         </a>
@@ -59,4 +63,8 @@
 {% else %}
     <p class="posts-empty">Поки що постів немає.</p>
 {% endif %}
+
+{% if posts.pages > 1 %}<nav aria-label="Сторінки"><ul class="pagination justify-content-center mt-4">
+{% for page_num in posts.iter_pages() %}{% if page_num %}<li class="page-item {% if page_num == posts.page %}active{% endif %}"><a class="page-link" href="{{ url_for('posts.all_posts', page=page_num, q=query, feed=request.args.get('feed')) }}">{{ page_num }}</a></li>{% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{% endfor %}
+</ul></nav>{% endif %}
 {% endblock %}

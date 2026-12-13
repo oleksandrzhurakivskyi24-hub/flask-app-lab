@@ -2,10 +2,12 @@
 {% from "includes/_form_macros.html" import render_field %}
 
 {% block content %}
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     {{ form.hidden_tag() }}
     {{ render_field(form.title) }}
     {{ render_field(form.content) }}
+    <div class="form-text mb-2">Форматування: <strong>**жирний**</strong>, <em>*курсив*</em> та HTML через редактор нижче.</div>
+    {{ render_field(form.image) }}
     {{ render_field(form.enabled, class_name="form-check-input") }}
     {{ render_field(form.publish_date) }}
     {{ render_field(form.category) }}
@@ -13,6 +15,9 @@
     {{ render_field(form.tags) }}
     {{ render_field(form.submit) }}
 </form>
+
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+<script>ClassicEditor.create(document.querySelector('#content')).catch(console.error);</script>
 
 <a class="btn btn-secondary" href="{{ url_for('posts.all_posts') }}">
     До списку постів
