@@ -9,6 +9,8 @@ from wtforms import (
     StringField,
 )
 from wtforms import SubmitField, TextAreaField
+from wtforms import FileField
+from flask_wtf.file import FileAllowed
 from wtforms.validators import DataRequired, Length
 
 
@@ -50,8 +52,14 @@ class PostForm(FlaskForm):
         validators=[DataRequired(message="Оберіть автора.")],
     )
     tags = SelectMultipleField("Теги", coerce=int)
+    image = FileField("Зображення", validators=[FileAllowed(["png", "jpg", "jpeg", "webp"], "Дозволені PNG, JPG, JPEG та WEBP.")])
     submit = SubmitField("Зберегти")
 
 
 class DeletePostForm(FlaskForm):
     pass
+
+
+class CommentForm(FlaskForm):
+    content = TextAreaField("Коментар", validators=[DataRequired(), Length(max=2000)])
+    submit = SubmitField("Надіслати")
