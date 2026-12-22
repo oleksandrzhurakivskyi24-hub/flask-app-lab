@@ -2,7 +2,7 @@
 {% from "includes/_form_macros.html" import render_field %}
 
 {% block content %}
-<form method="POST" enctype="multipart/form-data">
+<form id="post-form" method="POST" enctype="multipart/form-data" novalidate>
     {{ form.hidden_tag() }}
     {{ render_field(form.title) }}
     {{ render_field(form.content) }}
@@ -17,7 +17,14 @@
 </form>
 
 <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
-<script>ClassicEditor.create(document.querySelector('#content')).catch(console.error);</script>
+<script>
+const contentField = document.querySelector('#content');
+const postForm = document.querySelector('#post-form');
+ClassicEditor.create(contentField).then(editor => {
+    contentField.removeAttribute('required');
+    postForm.addEventListener('submit', () => editor.updateSourceElement());
+}).catch(error => console.error('Не вдалося запустити редактор публікації:', error));
+</script>
 
 <a class="btn btn-secondary" href="{{ url_for('posts.all_posts') }}">
     До списку постів

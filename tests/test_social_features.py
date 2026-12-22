@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from app import create_app, db
-from app.posts.models import Comment, Like, Post
+from app.posts.models import Comment, Like, Post, Tag
 from app.users.models import User
 
 
@@ -188,6 +188,30 @@ class SocialFeaturesTestCase(unittest.TestCase):
         detail = client.get(f"/post/{post_id}")
         self.assertIn(b"Safe text", detail.data)
         self.assertNotIn(b"<script>", detail.data)
+
+    def test_post_form_allows_server_side_validation_with_rich_editor(self):
+        client = self.client_as("member")
+        page = client.get("/post/create")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b'<form id="post-form"', page.data)
+        self.assertIn(b"novalidate", page.data)
+        self.assertIn(b"editor.updateSourceElement()", page.data)
+
+        with self.app.app_context():
+            tag = Tag(name="Holiday")
+            db.session.add(tag)
+            db.session.commit()
+            tag_id = tag.id
+        response = client.post(
+            "/post/create",
+            data=self.post_form(self.member_id, title="fhk", content="cgm", tags=[str(tag_id)], publish_date="2026-12-22T15:34"),
+        )
+        self.assertEqual(response.status_code, 302)
+        with self.app.app_context():
+            post = db.session.scalar(db.select(Post).where(Post.title == "fhk"))
+            self.assertIsNotNone(post)
+            self.assertEqual(post.content, "cgm")
+            self.assertEqual([item.name for item in post.tags], ["Holiday"])
 
     def test_avatar_upload_uses_image_content_even_without_standard_extension(self):
         client = self.client_as("member")
