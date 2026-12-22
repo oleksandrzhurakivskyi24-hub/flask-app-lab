@@ -10,8 +10,9 @@ from wtforms import (
 )
 from wtforms import SubmitField, TextAreaField
 from wtforms import FileField
-from flask_wtf.file import FileAllowed
 from wtforms.validators import DataRequired, Length
+
+from app.uploads import validate_image_field
 
 
 CATEGORY_CHOICES = [
@@ -52,7 +53,7 @@ class PostForm(FlaskForm):
         validators=[DataRequired(message="Оберіть автора.")],
     )
     tags = SelectMultipleField("Теги", coerce=int)
-    image = FileField("Зображення", validators=[FileAllowed(["png", "jpg", "jpeg", "webp"], "Дозволені PNG, JPG, JPEG та WEBP.")])
+    image = FileField("Зображення", validators=[validate_image_field])
     submit = SubmitField("Зберегти")
 
 

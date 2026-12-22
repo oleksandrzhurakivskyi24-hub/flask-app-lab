@@ -4,7 +4,6 @@ from uuid import uuid4
 from flask import abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 from sqlalchemy import or_
-from werkzeug.utils import secure_filename
 
 from app import db
 from app.notifications import notify_user
@@ -12,6 +11,7 @@ from app.posts import post_bp
 from app.posts.forms import CommentForm, DeletePostForm, PostForm
 from app.posts.models import Comment, Like, Post, Tag
 from app.posts.sanitizer import sanitize_html
+from app.uploads import image_extension
 from app.users.models import User, follows
 
 
@@ -38,10 +38,9 @@ def populate_post(post, form):
 def save_post_image(file_storage):
     if not file_storage or not file_storage.filename:
         return None
-    name = secure_filename(file_storage.filename)
-    ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
-    if ext not in {"png", "jpg", "jpeg", "webp"}:
-        raise ValueError("Дозволені формати: PNG, JPG, JPEG, WEBP.")
+    ext = image_extension(file_storage)
+    if not ext:
+        raise ValueError("Завантажте справжнє зображення PNG, JPG або WEBP.")
     folder = Path(current_app.config.get(
         "POST_UPLOAD_FOLDER",
         Path(current_app.root_path) / "posts" / "static" / "uploads",
@@ -99,6 +98,8 @@ def create_post():
             db.session.commit()
             flash("Публікацію створено.", "success")
             return redirect(url_for("posts.post_detail", post_id=post.id))
+    elif request.method == "POST":
+        flash("Не вдалося створити публікацію. Перевірте помилки у формі.", "error")
     return render_template("posts/add_post.html", form=form, title="Створити публікацію")
 
 

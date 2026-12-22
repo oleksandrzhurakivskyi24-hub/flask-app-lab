@@ -2,10 +2,10 @@ from flask_wtf import FlaskForm
 from wtforms import PasswordField, StringField, SubmitField, TextAreaField, BooleanField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
 from wtforms import FileField
-from flask_wtf.file import FileAllowed
 
 from app import db
 from app.users.models import User
+from app.uploads import validate_image_field
 
 
 class RegistrationForm(FlaskForm):
@@ -61,5 +61,5 @@ class ProfileForm(FlaskForm):
     username = StringField("Ім’я користувача", validators=[DataRequired(), Length(min=3, max=80)])
     bio = TextAreaField("Про себе", validators=[Length(max=500)])
     email_notifications = BooleanField("Отримувати email-сповіщення")
-    avatar = FileField("Фото профілю", validators=[FileAllowed(["png", "jpg", "jpeg", "webp"], "Дозволені PNG, JPG, JPEG та WEBP.")])
+    avatar = FileField("Фото профілю", validators=[validate_image_field])
     submit = SubmitField("Зберегти профіль")

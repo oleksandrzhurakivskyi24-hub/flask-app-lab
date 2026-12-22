@@ -91,7 +91,7 @@ class SocialFeaturesTestCase(unittest.TestCase):
                 "username": "member",
                 "bio": "About me",
                 "email_notifications": "y",
-                "avatar": (BytesIO(b"image-bytes"), "profile.png"),
+                "avatar": (BytesIO(b"\x89PNG\r\n\x1a\n" + b"test-image"), "profile.png"),
             },
             content_type="multipart/form-data",
         )
@@ -173,7 +173,7 @@ class SocialFeaturesTestCase(unittest.TestCase):
             data=self.post_form(
                 self.member_id,
                 content='<p>Safe text</p><script>alert("xss")</script>',
-                image=(BytesIO(b"image-bytes"), "post.png"),
+                image=(BytesIO(b"\x89PNG\r\n\x1a\n" + b"test-image"), "post.png"),
             ),
             content_type="multipart/form-data",
         )
@@ -188,6 +188,50 @@ class SocialFeaturesTestCase(unittest.TestCase):
         detail = client.get(f"/post/{post_id}")
         self.assertIn(b"Safe text", detail.data)
         self.assertNotIn(b"<script>", detail.data)
+
+    def test_avatar_upload_uses_image_content_even_without_standard_extension(self):
+        client = self.client_as("member")
+        response = client.post(
+            "/users/profile/edit",
+            data={
+                "username": "member",
+                "bio": "Avatar test",
+                "avatar": (BytesIO(b"\x89PNG\r\n\x1a\n" + b"test-image"), "avatar.upload"),
+            },
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 302)
+        with self.app.app_context():
+            member = db.session.get(User, self.member_id)
+            self.assertTrue(member.avatar.endswith(".png"))
+            stored_file = Path(self.temp_dir.name) / "avatar_uploads" / member.avatar.split("/")[-1]
+            self.assertTrue(stored_file.is_file())
+
+    def test_invalid_avatar_content_shows_validation_error_and_is_not_saved(self):
+        client = self.client_as("member")
+        response = client.post(
+            "/users/profile/edit",
+            data={
+                "username": "member",
+                "bio": "Avatar test",
+                "avatar": (BytesIO(b"plain text, not an image"), "fake.png"),
+            },
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("справжнє зображення".encode(), response.data)
+        with self.app.app_context():
+            self.assertIsNone(db.session.get(User, self.member_id).avatar)
+
+    def test_invalid_post_form_explains_why_creation_failed(self):
+        client = self.client_as("member")
+        response = client.post(
+            "/post/create",
+            data=self.post_form(self.member_id, title="", publish_date="not-a-date"),
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Перевірте помилки у формі".encode(), response.data)
+        self.assertIn("Введіть заголовок".encode(), response.data)
 
     def test_post_owner_can_edit_and_delete_but_other_users_cannot(self):
         member = self.client_as("member")

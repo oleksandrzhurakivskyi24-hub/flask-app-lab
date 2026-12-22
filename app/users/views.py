@@ -12,7 +12,6 @@ from sqlalchemy import or_
 from flask import abort, current_app
 from pathlib import Path
 from uuid import uuid4
-from werkzeug.utils import secure_filename
 import os
 from app import db
 from app.users import user_bp
@@ -21,6 +20,7 @@ from app.users.models import User
 from app.posts.models import Comment, Post
 from app.posts.forms import DeletePostForm
 from app.notifications import notify_user
+from app.uploads import image_extension
 
 
 @user_bp.route("/hi/<name>")
@@ -140,10 +140,9 @@ def edit_profile():
         current_user.email_notifications = form.email_notifications.data
         image = form.avatar.data
         if image and image.filename:
-            filename = secure_filename(image.filename)
-            extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
-            if extension not in {"png", "jpg", "jpeg", "webp"}:
-                form.avatar.errors.append("Дозволені PNG, JPG, JPEG та WEBP.")
+            extension = image_extension(image)
+            if not extension:
+                form.avatar.errors.append("Завантажте справжнє зображення PNG, JPG або WEBP.")
                 return render_template("users/edit_profile.html", form=form, title="Редагувати профіль")
             upload_dir = Path(current_app.config.get(
                 "AVATAR_UPLOAD_FOLDER",
@@ -162,6 +161,8 @@ def edit_profile():
         session["username"] = current_user.username
         flash("Профіль оновлено.", "success")
         return redirect(url_for("users.public_profile", user_id=current_user.id))
+    if request.method == "POST":
+        flash("Не вдалося зберегти профіль. Перевірте помилки у формі.", "error")
     return render_template("users/edit_profile.html", form=form, title="Редагувати профіль")
 
 
